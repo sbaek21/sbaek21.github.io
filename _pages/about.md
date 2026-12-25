@@ -6,11 +6,6 @@ redirect_from:
   - /about/
   - /about.html
 ---
+I recently completed my Master of Computer Science at the University of Illinois Urbana-Champaign. I'm interested in applied AI and backend engineering, especially LLM agents, search and retrieval, and the systems behind them.
 
-I am an incoming Master's student in Computer Science at the [University of Illinois Urbana-Champaign](https://siebelschool.illinois.edu/) for Fall 2025. My academic and professional work focuses on Machine Learning, NLP, human-computer interaction, and accessibility technologies. I've worked on research project with [Professor Lawrence Angrave](https://siebelschool.illinois.edu/about/people/faculty/angrave) that improve educational accessibility by transforming lecture videos into book-like formats using Optical Flow, scene segmentation, OCR, and AI vision models.
-Currently, I'm also conducting research in computational social science, examining the impact of LLM-generated content on online technical forums, analyzing engagement and discourse quality with large-scale data and AI detection methods.
-
-Beyond research, I’ve developed user-centric applications and AI-powered tools across a range of domains- including recommendation systems, public data visualization, energy modeling, and interactive media. I enjoy solving open-ended problems and designing technologies that make information more accessible and impactful.
-
-## News
-🎉 Team 101 received an Honorable Mention 🏅 at the 2025 Illinois Statistics Datathon, placing in the Top 10%!
+Previously, I worked as a Software Engineering Intern at Samsung Research, where I focused on improving the reliability and performance of LLM-based agents. I've also built a distributed search engine, fine-tuned a dense retrieval model, and developed a full-stack commerce app with concurrency-safe ordering.
