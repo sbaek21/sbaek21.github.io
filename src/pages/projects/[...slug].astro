@@ -1,0 +1,56 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import BackToPrev from "@components/BackToPrev.astro";
+import Link from "@components/Link.astro";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects"))
+    .filter(post => !post.data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: project,
+  }));
+}
+type Props = CollectionEntry<"projects">;
+
+const project = Astro.props;
+const { Content } = await project.render();
+
+const links = [
+  { label: "demo", href: project.data.demoURL },
+  { label: "repo", href: project.data.repoURL },
+  { label: "poster", href: project.data.posterURL },
+].filter((link) => link.href);
+---
+
+<PageLayout title={project.data.title} description={project.data.description}>
+  <Container>
+    <div class="animate">
+      <BackToPrev href="/projects">
+        Back to projects
+      </BackToPrev>
+    </div>
+    <div class="space-y-1 my-10">
+      <div class="animate text-sm">
+        {project.data.dateLabel}
+      </div>
+      <h1 class="animate text-2xl font-semibold text-black dark:text-white">
+        {project.data.title}
+      </h1>
+      <p class="animate">{project.data.description}</p>
+      <nav class="animate flex gap-1 pt-1">
+        {links.map((link, i) => (
+          <>
+            {i > 0 && <span>/</span>}
+            <Link href={link.href!} external>{link.label}</Link>
+          </>
+        ))}
+      </nav>
+    </div>
+    <article class="animate">
+      <Content />
+    </article>
+  </Container>
+</PageLayout>
