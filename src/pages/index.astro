@@ -1,0 +1,160 @@
+---
+import { getCollection } from "astro:content";
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import Link from "@components/Link.astro";
+import { dateRange } from "@lib/utils";
+import { SITE, HOME, SOCIALS } from "@consts";
+
+const projects = (await getCollection("projects"))
+  .filter(project => !project.data.draft)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
+
+const allwork = (await getCollection("work"))
+  .sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf())
+  .slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
+
+const work = await Promise.all(
+  allwork.map(async (item) => {
+    const { Content } = await item.render();
+    return { ...item, Content };
+  })
+);
+
+const education = [
+  {
+    degree: "Master of Computer Science",
+    date: "Aug 2025 – Dec 2026",
+  },
+  {
+    degree: "BS in Computer Science + Chemistry",
+    date: "Aug 2021 – May 2025",
+    note: "James Scholar, Dean's List (Spring 2024)",
+  },
+];
+
+const awards = [
+  {
+    title: "2nd place of 50 teams, Sandia National Laboratories Data Challenge",
+    date: "Nov 2025",
+    note: "Team of four. I focused on spatial analysis and feature engineering.",
+  },
+  {
+    title: "Honorable Mention (Top 10%), Illinois Statistics Datathon",
+    date: "Apr 2025",
+  },
+  {
+    title: "Participants' Choice Award, CodeADA Hackathon",
+    date: "Oct 2022",
+  },
+];
+---
+
+<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <Container>
+    <h1 class="animate font-semibold text-black dark:text-white">
+      Hi, I'm Sunwoo <span class="text-xl">👋🏻</span>
+    </h1>
+    <div class="space-y-16">
+      <section>
+        <article class="space-y-4">
+          <p class="animate">
+            I'm a software engineer interested in applied AI and backend engineering,
+            especially LLM agents, search and retrieval, and the systems behind them.
+            I recently completed my Master of Computer Science at the University of
+            Illinois Urbana-Champaign.
+          </p>
+          <p class="animate">
+            Previously, I was a Software Engineering Intern at Samsung Research, where I
+            worked on the reliability and performance of LLM-based agents. I've also built
+            a distributed search engine, fine-tuned a dense retrieval model, and developed
+            a full-stack commerce app with concurrency-safe ordering.
+          </p>
+          <p class="animate">
+            See my code on <Link href="https://github.com/sbaek21" external>GitHub</Link>,
+            connect on <Link href="https://www.linkedin.com/in/sunwoo-baek/" external>LinkedIn</Link>,
+            or <Link href={`mailto:${SITE.EMAIL}`}>send me an email</Link>.
+          </p>
+        </article>
+      </section>
+
+      <section class="animate space-y-6">
+        <div class="flex flex-wrap gap-y-2 items-center justify-between">
+          <h2 class="font-semibold text-black dark:text-white">Work Experience</h2>
+          <Link href="/work">See all work</Link>
+        </div>
+        <ul class="flex flex-col space-y-4">
+          {work.map(entry => (
+            <li>
+              <div class="text-sm opacity-75">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</div>
+              <h3 class="font-semibold text-black dark:text-white">{entry.data.company}</h3>
+              <div class="text-sm opacity-75">{entry.data.role}</div>
+              <article><entry.Content /></article>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="animate space-y-6">
+        <div class="flex flex-wrap gap-y-2 items-center justify-between">
+          <h2 class="font-semibold text-black dark:text-white">Recent projects</h2>
+          <Link href="/projects">See all projects</Link>
+        </div>
+        <ul class="flex flex-col gap-4">
+          {projects.map(project => <li><ArrowCard entry={project} /></li>)}
+        </ul>
+      </section>
+
+      <section id="education" class="animate space-y-6 scroll-mt-24">
+        <h2 class="font-semibold text-black dark:text-white">Education</h2>
+        <div>
+          <h3 class="font-semibold text-black dark:text-white">
+            University of Illinois Urbana-Champaign
+          </h3>
+          <ul class="space-y-3 mt-2">
+            {education.map(item => (
+              <li>
+                <div class="flex flex-wrap justify-between gap-x-4">
+                  <span>{item.degree}</span>
+                  <span class="text-sm opacity-75">{item.date}</span>
+                </div>
+                {item.note && <div class="text-sm opacity-75">{item.note}</div>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="animate space-y-6">
+        <h2 class="font-semibold text-black dark:text-white">Awards</h2>
+        <ul class="space-y-4">
+          {awards.map(item => (
+            <li>
+              <div class="text-sm opacity-75">{item.date}</div>
+              <div class="font-semibold text-black dark:text-white">{item.title}</div>
+              {item.note && <div class="text-sm opacity-75">{item.note}</div>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="animate space-y-4">
+        <h2 class="font-semibold text-black dark:text-white">Let's Connect</h2>
+        <article>
+          <p>If you want to get in touch, reach out on LinkedIn or send me an email.</p>
+        </article>
+        <ul class="flex flex-wrap gap-2">
+          {SOCIALS.map(SOCIAL => (
+            <li class="flex gap-x-2 text-nowrap">
+              <Link href={SOCIAL.HREF} external>{SOCIAL.NAME}</Link>
+              {"/"}
+            </li>
+          ))}
+          <li><Link href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</Link></li>
+        </ul>
+      </section>
+    </div>
+  </Container>
+</PageLayout>
